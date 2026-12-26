@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500&display=swap');/* ===== 1. RESET ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+img { display: block; max-width: 100%; }
+#root { width: 100%; max-width: 100%; border: 0; }
+
+/* ===== 2. COLORS ===== */
+/* Light: maroon + gold */
+.app {
+  --soft: #efe6d8; --card: #fffdf9; --text: #2b2118; --line: #ddcfba;
+  --main: #7b1e3a; --two: #b8860b;
+  background: linear-gradient(160deg, #fffaf0, #f3e4c8);
+  color: var(--text); min-height: 100vh;
+  font-family: Georgia, serif; line-height: 1.6;
+}
+/* Dark: black + red */
+.app.dark {
+  --soft: #1f1416; --card: #141414; --text: #f2eded; --line: #3a2226;
+  --main: #c1121f; --two: #5c0a12;
+  background: linear-gradient(160deg, #050505, #240609);
+}
+
+/* ===== 3. TEXT, BUTTON, INPUT ===== */
+h1, h2, h3, h4 { color: inherit; font-family: Georgia, serif; }
+h2 {
+  display: inline-block; padding-bottom: 4px;
+  border-bottom: 4px solid;
+  border-image: linear-gradient(90deg, var(--main), var(--two)) 1;
+}
+a { color: inherit; }
+button, input, textarea {
+  font: inherit; color: inherit; background: var(--card);
+  border: 1px solid var(--line); border-radius: 4px; padding: 8px 12px;
+}
+button { cursor: pointer; }
+
+/* ===== 4. MENU ===== */
+.nav {
+  position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap;
+  justify-content: space-between; align-items: center; padding: 14px 5%;
+  background: var(--card); border-bottom: 3px solid var(--main);
+}
+.nav nav { display: flex; gap: 20px; align-items: center; text-transform: capitalize; }
+.menu-btn { display: none; }
+
+/* ===== 5. PHOTO, NAME ===== */
+.hero { text-align: center; padding: 56px 5%; }
+.hero img {
+  width: clamp(120px, 25vw, 200px); margin: 0 auto 20px;
+  aspect-ratio: 1 / 1; object-fit: cover; object-position: top;
+  border-radius: 50%; border: 4px solid #fff;
+}
+.hero h1 { font-size: clamp(1.4rem, 4vw, 2.4rem); }
+.typing { display: inline-block; min-height: 1.5em; border-right: 2px solid; padding-right: 4px; }
+.btn {
+  display: inline-block; margin-top: 16px; padding: 10px 22px;
+  border: 0; border-radius: 4px; text-decoration: none;
+}
+.hero, .btn, .filters .active {
+  background: linear-gradient(120deg, var(--main), var(--two));
+  color: #fff;
+}
+.hero .btn { background: #fff; color: #4a0f22; }
+
+/* ===== 6. PROJECTS ===== */
+.wrap { max-width: 1200px; margin: 0 auto; padding: 40px 5%; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px; transition: transform .2s; }
+.card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px; margin-bottom: 10px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.tags span { background: var(--soft); padding: 2px 8px; border-radius: 4px; font-size: .8rem; }
+
+/* ===== 7. SKILLS ===== */
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin-top: 16px; }
+.skill { display: grid; gap: 6px; justify-items: center; align-content: start; padding: 20px 12px; transition: transform .2s; }
+.skill span { font-size: 2rem; }
+.card:hover, .skill:hover { transform: translateY(-6px); border-color: var(--two); }
+
+/* ===== 8. CONTACT ===== */
+.contact { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; margin-top: 16px; }
+form { display: grid; gap: 10px; }
+form .btn { justify-self: start; margin: 0; }
+address { font-style: normal; overflow-wrap: anywhere; }
+
+/* ===== 9. MOBILE ===== */
+@media (max-width: 1000px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 750px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .contact { grid-template-columns: 1fr; }
+}
+@media (max-width: 500px) {
+  .grid { grid-template-columns: 1fr; }
+  .menu-btn { display: block; }
+  .nav nav { display: none; width: 100%; flex-direction: column; padding-top: 12px; }
+  .nav nav.open { display: flex; }
+}.app { font-family: 'Poppins', sans-serif; }
+h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+.hero img {
+ aspect-ratio: 1/1;
+ object-fit: cover;
+ object-position: center 25%;
+}
